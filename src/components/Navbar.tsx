@@ -1,121 +1,109 @@
 import { useState } from 'react';
-import { Instagram, Menu, X } from 'lucide-react';
-import { CS22_ASSETS, CS22_CONTACT } from '../utils/cs22Logic';
+import { Menu, X } from 'lucide-react';
+import { CS22_BRAND, CS22_IMAGES } from '../config/siteConfig';
 
 interface NavbarProps {
-  onOpenConsultation: () => void;
+  onRequestDiagnostic: (origin: string) => void;
 }
 
 const NAV_LINKS = [
-  { href: '#solucao', label: 'Solução' },
-  { href: '#galeria', label: 'Galeria' },
+  { href: '#inicio', label: 'Início' },
+  { href: '#solucoes', label: 'Soluções' },
   { href: '#planos', label: 'Planos' },
-  { href: '#servicos-avulsos', label: 'Avulsos' },
-  { href: '#sistemas', label: 'Sistemas' },
-];
+  { href: '#como-funciona', label: 'Como funciona' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#contato', label: 'Contato' },
+] as const;
 
-export function Navbar({ onOpenConsultation }: NavbarProps) {
+export function Navbar({ onRequestDiagnostic }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="ghost-nav-header sticky top-0 z-40 w-full">
-      <div className="mx-auto flex h-16 sm:h-[72px] max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Transparent CS22 Logo Mark */}
+    <header className="cs22-glass-header sticky top-0 z-40 w-full">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        {/* Zona 1: Logo original preservada integralmente */}
         <a
-          href="#hero"
-          aria-label="CS22 Marketing — Início"
-          className="flex items-center whitespace-nowrap shrink-0 rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C47A38]"
+          href="#inicio"
+          aria-label={`${CS22_BRAND.name} — Voltar ao início`}
+          className="flex shrink-0 items-center whitespace-nowrap rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E5532]"
         >
           <img
-            src={CS22_ASSETS.logoTransparent}
-            alt="CS22 Marketing — Tecnologia que impulsiona negócios"
+            src={CS22_IMAGES.logoTransparent}
+            alt="CS22 — Tecnologia que impulsiona negócios"
             referrerPolicy="no-referrer"
-            className="h-8 sm:h-10 w-auto object-contain drop-shadow-[0_2px_8px_rgba(23,27,32,0.12)]"
+            className="h-8 w-auto object-contain sm:h-9"
           />
         </a>
 
-        {/* Zone 2: Concise single-line navigation links */}
+        {/* Zona 2: Links de navegação em linha única */}
         <nav
           aria-label="Navegação principal"
-          className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#202832]"
+          className="hidden items-center gap-6 text-sm font-medium text-[#25282B] lg:flex"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#9E591F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C47A38] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#C47A38] after:transition-all after:duration-200 hover:after:w-full"
+              className="relative shrink-0 whitespace-nowrap py-1 transition-colors duration-150 hover:text-[#8E5532] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8E5532] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#B87950] after:transition-all after:duration-150 hover:after:w-full"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Zone 3: Instagram Icon + Primary Action */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <a
-            href={CS22_CONTACT.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Instagram ${CS22_CONTACT.instagramHandle}`}
-            title={CS22_CONTACT.instagramHandle}
-            className="ghost-glass-subtle inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#171B20] transition-colors hover:border-[#C47A38]/60 hover:text-[#9E591F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C47A38]"
-          >
-            <Instagram className="h-[18px] w-[18px]" aria-hidden="true" />
-          </a>
-
+        {/* Zona 3: Ação principal única */}
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
-            onClick={onOpenConsultation}
-            className="ghost-btn-primary hidden sm:inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171B20]"
+            onClick={() => onRequestDiagnostic('header_cta')}
+            className="cs22-btn-copper hidden sm:inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg px-4 py-2 text-xs font-bold tracking-wide whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25282B]"
           >
-            Falar com a CS22
+            SOLICITAR DIAGNÓSTICO
           </button>
 
           <button
             type="button"
             aria-label={mobileOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
             aria-expanded={mobileOpen}
+            aria-controls="cs22-mobile-nav"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="ghost-glass-subtle inline-flex md:hidden h-11 w-11 items-center justify-center rounded-xl text-[#171B20] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C47A38]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#D9DDE1] bg-white text-[#25282B] transition-colors hover:border-[#B87950] lg:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E5532]"
           >
-            {mobileOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Menu Mobile */}
       {mobileOpen && (
-        <div className="ghost-glass-elevated md:hidden border-t border-[#202832]/10 px-4 py-4">
-          <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
+        <div
+          id="cs22-mobile-nav"
+          className="border-t border-[#D9DDE1] bg-white/95 px-4 py-4 backdrop-blur-md lg:hidden"
+        >
+          <nav aria-label="Navegação mobile" className="mx-auto flex max-w-6xl flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#171B20] transition-colors hover:bg-white/70"
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#25282B] transition-colors hover:bg-[#F5F6F7] hover:text-[#8E5532]"
               >
                 {link.label}
               </a>
             ))}
-            <a
-              href={CS22_CONTACT.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 text-sm font-semibold text-[#171B20] transition-colors hover:bg-white/70"
-            >
-              <Instagram className="h-4 w-4 text-[#9E591F]" aria-hidden="true" />
-              <span>Instagram {CS22_CONTACT.instagramHandle}</span>
-            </a>
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                onOpenConsultation();
+                onRequestDiagnostic('mobile_menu_cta');
               }}
-              className="ghost-btn-primary mt-2 flex min-h-[44px] w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-bold cursor-pointer"
+              className="cs22-btn-copper mt-2 flex min-h-[44px] w-full items-center justify-center rounded-lg px-4 py-2.5 text-xs font-bold tracking-wide whitespace-nowrap cursor-pointer"
             >
-              Falar com a CS22
+              SOLICITAR DIAGNÓSTICO
             </button>
           </nav>
         </div>

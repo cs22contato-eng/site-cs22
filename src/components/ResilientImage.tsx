@@ -1,34 +1,34 @@
-import { useState } from 'react';
-import { Camera } from 'lucide-react';
+import { ImgHTMLAttributes, useState } from 'react';
+import { Layers } from 'lucide-react';
 
-interface ResilientImageProps {
-  src: string;
-  alt: string;
-  className?: string;
-  fallbackTitle?: string;
-  loading?: 'eager' | 'lazy';
+interface ResilientImageProps extends ImgHTMLAttributes<HTMLImageElement> {
+  fallbackLabel?: string;
 }
 
 export function ResilientImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Estúdio CS22 Marketing',
-  loading = 'eager',
+  fallbackLabel,
+  loading = 'lazy',
+  decoding = 'async',
+  ...rest
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
-  if (hasError) {
+  if (hasError || !src) {
     return (
       <div
         role="img"
-        aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-3 bg-[#202832] text-[#AAB4C0] p-6 ${className}`}
+        aria-label={alt || fallbackLabel || 'Visual CS22'}
+        className={`flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#FFFFFF] via-[#F5F6F7] to-[#E6E9ED] p-6 text-center text-[#25282B] ${className}`}
       >
-        <div className="w-11 h-11 rounded-xl border border-[#C47A38]/40 bg-[#171B20]/70 flex items-center justify-center text-[#E58B45]">
-          <Camera className="w-5 h-5" aria-hidden="true" />
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#B87950]/40 bg-white text-[#8E5532] shadow-sm">
+          <Layers className="h-5 w-5" aria-hidden="true" />
         </div>
-        <span className="text-sm font-medium text-[#F4F6F8] text-center">{fallbackTitle}</span>
+        <span className="max-w-xs text-xs font-semibold tracking-wide text-[#4B5259]">
+          {fallbackLabel || alt || 'CS22 — Tecnologia que impulsiona negócios'}
+        </span>
       </div>
     );
   }
@@ -38,9 +38,11 @@ export function ResilientImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding={decoding}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
+      {...rest}
     />
   );
 }

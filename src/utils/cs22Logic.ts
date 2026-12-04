@@ -1,254 +1,470 @@
-export type PlanId = 'essencial' | 'presenca' | 'performance';
+import { CS22_CONTACT_CONFIG, CS22_TRACKING_CONFIG } from '../config/siteConfig';
 
-export type StandaloneServiceId =
-  | 'foto-veiculo'
-  | 'pacote-10-veiculos'
-  | 'video-veiculo'
-  | 'edicao-video-cliente'
-  | 'producao-presencial'
-  | 'arte-comercial';
+export type MarketingPlanId = 'start' | 'growth' | 'performance';
+export type ManagementOfferId = 'erp' | 'crm' | 'combo-gestao-crm';
+export type TechServiceId =
+  | 'landing-page'
+  | 'site-institucional'
+  | 'automacao'
+  | 'loja-virtual'
+  | 'sistemas-personalizados';
 
-export type CommercialSelection =
-  | { kind: 'plan'; id: PlanId }
-  | { kind: 'service'; id: StandaloneServiceId };
+export type DiagnosticNeedValue =
+  | 'diagnostico-geral'
+  | 'marketing-start'
+  | 'marketing-growth'
+  | 'marketing-performance'
+  | 'cs22-gestao-erp'
+  | 'cs22-relacionamento-crm'
+  | 'combo-gestao-crm'
+  | 'landing-page'
+  | 'site-institucional'
+  | 'automacao-comercial'
+  | 'loja-virtual-sistemas';
 
-export interface GalleryVehicle {
-  id: string;
-  model: string;
-  brand: string;
-  category: string;
-  imageUrl: string;
-  alt: string;
-  focusNote: string;
-  aspectClass: string;
+export interface ProblemSituation {
+  number: string;
+  title: string;
+  detail: string;
 }
 
-export interface CommercialPlan {
-  id: PlanId;
+export interface EcosystemPillar {
+  number: string;
+  id: 'marketing' | 'relacionamento' | 'gestao' | 'tecnologia';
+  title: string;
+  summary: string;
+  targetHref: string;
+}
+
+export interface MarketingPlan {
+  id: MarketingPlanId;
   name: string;
-  priceLabel: string;
-  periodLabel: string;
-  subtitle: string;
+  monthlyPrice: string;
+  setupFee: string;
   featured: boolean;
-  badgeLabel?: string;
+  highlightNote?: string;
   deliverables: string[];
-  ctaLabel: string;
+  diagnosticValue: DiagnosticNeedValue;
 }
 
-export interface StandaloneService {
-  id: StandaloneServiceId;
+export interface ManagementOffer {
+  id: ManagementOfferId;
+  name: string;
+  tag: string;
+  monthlyPrice: string;
+  pricingCondition?: string;
+  setupLabel: string;
+  description: string;
+  featured?: boolean;
+  diagnosticValue: DiagnosticNeedValue;
+}
+
+export interface TechServiceOffer {
+  id: TechServiceId;
   name: string;
   priceLabel: string;
   description: string;
-  ctaLabel: string;
+  diagnosticValue: DiagnosticNeedValue;
 }
 
-export interface ConsultationFormInput {
-  storeName: string;
-  contactName: string;
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface DiagnosticNeedOption {
+  value: DiagnosticNeedValue;
+  label: string;
+  group: string;
+}
+
+export interface DiagnosticFormInput {
+  name: string;
+  companyName: string;
+  segment: string;
   whatsapp: string;
-  selection: CommercialSelection;
-  notes?: string;
+  need: DiagnosticNeedValue;
 }
 
-export interface ConsultationValidationErrors {
-  storeName?: string;
-  contactName?: string;
+export interface DiagnosticValidationErrors {
+  name?: string;
+  companyName?: string;
+  segment?: string;
   whatsapp?: string;
+  need?: string;
 }
 
-export interface ConsultationValidationResult {
+export interface DiagnosticValidationResult {
   isValid: boolean;
-  errors: ConsultationValidationErrors;
+  errors: DiagnosticValidationErrors;
 }
 
-export const CS22_CONTACT = {
-  whatsappDigits: '5518991621455',
-  whatsappDisplay: '(18) 99162-1455',
-  instagramHandle: '@cs22.tech',
-  instagramUrl: 'https://www.instagram.com/cs22.tech/',
-} as const;
+export interface CrmLeadPayload {
+  source: 'cs22-website';
+  submittedAt: string;
+  contact: {
+    name: string;
+    whatsappDigits: string;
+    whatsappFormatted: string;
+  };
+  company: {
+    name: string;
+    segment: string;
+  };
+  interest: {
+    needCode: DiagnosticNeedValue;
+    needLabel: string;
+  };
+}
 
-export const CS22_ASSETS = {
-  logoTransparent: '/assets/cs22-logo-transparent.png',
-  logoWide: '/assets/aistudio/WhatsApp_Image_2026-11-20_at_23.47.16_d4378a43.jpeg',
-  logoEmblem: '/assets/aistudio/WhatsApp_Image_2026-11-20_at_23.47.17_7b9a96a4.jpeg',
-  tCross: '/assets/aistudio/WhatsApp_Image_2026-11-21_at_00.00.38__2__a0bd5f85.jpeg',
-  hyundaiCinza: '/assets/aistudio/WhatsApp_Image_2026-11-21_at_00.00.38__1__1957e062.jpeg',
-  nissanSuv: '/assets/aistudio/WhatsApp_Image_2026-11-21_at_00.00.38_cde364e9.jpeg',
-} as const;
-
-export const GALLERY_VEHICLES: GalleryVehicle[] = [
+export const PROBLEM_SITUATIONS: ProblemSituation[] = [
   {
-    id: 'vw-tcross',
-    model: 'Volkswagen T-Cross',
-    brand: 'Volkswagen',
-    category: 'SUV Compacto · Estúdio CS22',
-    imageUrl: CS22_ASSETS.tCross,
-    alt: 'Fotografia automotiva profissional do Volkswagen T-Cross em estúdio CS22 Marketing',
-    focusNote:
-      'Iluminação direcionada para realçar vincos de lataria, assinatura óptica em LED e contraste metálico em estúdio.',
-    aspectClass: 'aspect-[16/10]',
+    number: '01',
+    title: 'Contatos e oportunidades espalhados.',
+    detail:
+      'Conversas em diferentes canais sem histórico centralizado dificultam o acompanhamento comercial.',
   },
   {
-    id: 'hyundai-cinza',
-    model: 'Hyundai Cinza',
-    brand: 'Hyundai',
-    category: 'Sedã · Estúdio CS22',
-    imageUrl: CS22_ASSETS.hyundaiCinza,
-    alt: 'Fotografia automotiva profissional do Hyundai cinza em estúdio CS22 Marketing',
-    focusNote:
-      'Enquadramento de três quartos com tratamento tonal prata e grafite para valorizar acabamento e proporções.',
-    aspectClass: 'aspect-[4/3]',
+    number: '02',
+    title: 'Comunicação digital sem planejamento.',
+    detail:
+      'Publicações isoladas sem calendário ou padrão visual reduzem a percepção de valor da marca.',
   },
   {
-    id: 'nissan-suv',
-    model: 'Nissan SUV',
-    brand: 'Nissan',
-    category: 'SUV · Estúdio CS22',
-    imageUrl: CS22_ASSETS.nissanSuv,
-    alt: 'Fotografia automotiva profissional do Nissan SUV em estúdio CS22 Marketing',
-    focusNote:
-      'Reflexos controlados sobre superfície metálica e padronização visual pensada para gerar confiança imediata no digital.',
-    aspectClass: 'aspect-[4/3]',
+    number: '03',
+    title: 'Processos administrativos desorganizados.',
+    detail:
+      'Controles paralelos em planilhas tornam a rotina financeira, de vendas e estoque mais lenta.',
+  },
+  {
+    number: '04',
+    title: 'Ferramentas que não trabalham em conjunto.',
+    detail:
+      'Quando marketing, atendimento e gestão operam separados, o negócio perde previsibilidade.',
   },
 ];
 
-export const COMMERCIAL_PLANS: CommercialPlan[] = [
+export const ECOSYSTEM_PILLARS: EcosystemPillar[] = [
   {
-    id: 'essencial',
-    name: 'PLANO ESSENCIAL',
-    priceLabel: 'R$ 397,00',
-    periodLabel: '/mês',
-    subtitle: 'Para empresas que precisam manter uma presença profissional nas redes sociais.',
-    featured: false,
-    deliverables: [
-      '8 publicações mensais.',
-      'Criação de artes e legendas.',
-      'Planejamento básico de conteúdo.',
-      'Organização do Instagram.',
-      'Conteúdo produzido a partir dos materiais fornecidos pelo cliente.',
-    ],
-    ctaLabel: 'QUERO O ESSENCIAL',
+    number: '1',
+    id: 'marketing',
+    title: 'Marketing',
+    summary: 'Posicionamento, criação visual e presença digital consistente.',
+    targetHref: '#planos',
   },
   {
-    id: 'presenca',
-    name: 'PLANO PRESENÇA',
-    priceLabel: 'R$ 597,00',
-    periodLabel: '/mês',
-    subtitle: 'Para empresas que desejam fortalecer sua presença digital com conteúdo mais dinâmico.',
-    featured: true,
-    badgeLabel: 'MAIS CONTRATADO',
+    number: '2',
+    id: 'relacionamento',
+    title: 'Relacionamento',
+    summary: 'CRM para organizar contatos, pipeline comercial e negociações.',
+    targetHref: '#sistemas',
+  },
+  {
+    number: '3',
+    id: 'gestao',
+    title: 'Gestão',
+    summary: 'ERP para rotinas empresariais, vendas, cadastros, estoque e financeiro.',
+    targetHref: '#sistemas',
+  },
+  {
+    number: '4',
+    id: 'tecnologia',
+    title: 'Tecnologia',
+    summary: 'Sites, landing pages, automações comerciais e desenvolvimento sob medida.',
+    targetHref: '#tecnologia',
+  },
+];
+
+export const MARKETING_PLANS: MarketingPlan[] = [
+  {
+    id: 'start',
+    name: 'START',
+    monthlyPrice: 'R$ 597/mês',
+    setupFee: 'Implantação: R$ 397',
+    featured: false,
     deliverables: [
-      '12 publicações mensais.',
-      'Até 4 vídeos curtos editados.',
-      'Criação de artes e legendas.',
-      'Planejamento mensal de conteúdo.',
-      'Organização de conteúdo para Instagram e Facebook.',
+      '8 peças gráficas mensais.',
+      'Planejamento de conteúdo.',
+      'Legendas e chamadas comerciais.',
+      'Calendário de publicações.',
+      'Organização do perfil.',
     ],
-    ctaLabel: 'QUERO O PRESENÇA',
+    diagnosticValue: 'marketing-start',
+  },
+  {
+    id: 'growth',
+    name: 'GROWTH',
+    monthlyPrice: 'R$ 897/mês',
+    setupFee: 'Implantação: R$ 497',
+    featured: true,
+    highlightNote: 'Estrutura recomendada',
+    deliverables: [
+      '12 peças gráficas mensais.',
+      '4 vídeos curtos editados.',
+      'Planejamento de conteúdo.',
+      'Legendas e chamadas comerciais.',
+      'Calendário de campanhas.',
+      'Relatório mensal.',
+    ],
+    diagnosticValue: 'marketing-growth',
   },
   {
     id: 'performance',
-    name: 'PLANO PERFORMANCE',
-    priceLabel: 'R$ 897,00',
-    periodLabel: '/mês',
-    subtitle: 'Para empresas que buscam uma presença digital mais completa e uma comunicação comercial consistente.',
+    name: 'PERFORMANCE',
+    monthlyPrice: 'R$ 1.397/mês',
+    setupFee: 'Implantação: R$ 697',
     featured: false,
     deliverables: [
-      '16 publicações mensais.',
-      'Até 8 vídeos curtos editados.',
-      'Planejamento estratégico de conteúdo.',
-      'Produção de materiais comerciais.',
-      'Uma sessão mensal de captação presencial, com duração e escopo previamente definidos.',
+      '16 peças gráficas mensais.',
+      '8 vídeos curtos editados.',
+      'Planejamento estratégico.',
+      'Gestão de campanhas Meta Ads.',
+      'Acompanhamento de indicadores.',
+      'Relatório e reunião mensal.',
     ],
-    ctaLabel: 'QUERO O PERFORMANCE',
+    diagnosticValue: 'marketing-performance',
   },
 ];
 
-export const STANDALONE_SERVICES: StandaloneService[] = [
+export const MARKETING_NOTES: string[] = [
+  'Vídeos dependem de materiais enviados pelo cliente.',
+  'Investimento em anúncios não está incluído.',
+  'Escopo e revisões são definidos em contrato.',
+];
+
+export const MANAGEMENT_OFFERS: ManagementOffer[] = [
   {
-    id: 'foto-veiculo',
-    name: 'Fotografia de veículo',
-    priceLabel: 'R$ 45,00',
+    id: 'erp',
+    name: 'CS22 Gestão — ERP',
+    tag: 'Gestão Empresarial',
+    monthlyPrice: 'A partir de R$ 149,90/mês',
+    pricingCondition: 'De acordo com o segmento',
+    setupLabel: 'Implantação: R$ 297',
     description:
-      'Ensaio individual com enquadramento comercial para valorizar detalhes externos e internos.',
-    ctaLabel: 'Solicitar pelo WhatsApp',
+      'Uma solução para organizar rotinas empresariais, vendas, cadastros, estoque e financeiro, conforme módulos disponíveis e segmento da empresa.',
+    diagnosticValue: 'cs22-gestao-erp',
   },
   {
-    id: 'pacote-10-veiculos',
-    name: 'Pacote de 10 veículos fotografados',
-    priceLabel: 'R$ 350,00',
+    id: 'crm',
+    name: 'CS22 Relacionamento — CRM',
+    tag: 'Relacionamento Comercial',
+    monthlyPrice: 'R$ 179,90/mês',
+    setupLabel: 'Implantação: R$ 397',
     description:
-      'Padronização visual completa para lote de até 10 veículos do estoque da sua loja.',
-    ctaLabel: 'Solicitar pelo WhatsApp',
+      'Organize contatos, acompanhe oportunidades, gerencie negociações e tenha mais clareza sobre seu processo comercial.',
+    diagnosticValue: 'cs22-relacionamento-crm',
   },
   {
-    id: 'video-veiculo',
-    name: 'Vídeo comercial de veículo',
-    priceLabel: 'R$ 179,00',
+    id: 'combo-gestao-crm',
+    name: 'Combo Gestão + Relacionamento',
+    tag: 'Contratação Conjunta',
+    monthlyPrice: 'A partir de R$ 299,90/mês',
+    pricingCondition: 'De acordo com o segmento',
+    setupLabel: 'Implantação conjunta: R$ 597',
     description:
-      'Captação e edição dinâmica focada em apresentar diferenciais do veículo para redes sociais.',
-    ctaLabel: 'Solicitar pelo WhatsApp',
-  },
-  {
-    id: 'edicao-video-cliente',
-    name: 'Edição de vídeo fornecido pelo cliente',
-    priceLabel: 'R$ 79,00',
-    description:
-      'Tratamento, cortes dinâmicos, ritmo comercial e legendas a partir das imagens enviadas pela loja.',
-    ctaLabel: 'Solicitar pelo WhatsApp',
-  },
-  {
-    id: 'producao-presencial',
-    name: 'Produção de conteúdo presencial',
-    priceLabel: 'A partir de R$ 250,00',
-    description:
-      'Sessão presencial em Araçatuba e região para captação de fotos e materiais comerciais na loja.',
-    ctaLabel: 'Solicitar pelo WhatsApp',
-  },
-  {
-    id: 'arte-comercial',
-    name: 'Arte comercial avulsa',
-    priceLabel: 'R$ 35,00',
-    description:
-      'Peça gráfica profissional para ofertas pontuais, condições especiais e destaques de estoque.',
-    ctaLabel: 'Solicitar pelo WhatsApp',
+      'Contratação conjunta reunindo o CS22 Gestão (ERP) e o CS22 Relacionamento (CRM) com condição especial na mensalidade e na implantação. Eventual integração técnica entre sistemas é avaliada conforme compatibilidade.',
+    featured: true,
+    diagnosticValue: 'combo-gestao-crm',
   },
 ];
 
-export const COMMERCIAL_TERMS: string[] = [
-  'Os planos possuem mensalidade recorrente.',
-  'Serviços avulsos podem ser contratados separadamente.',
-  'Investimento em anúncios patrocinados não está incluído nos planos.',
-  'Deslocamentos e produções externas podem ter custos adicionais.',
-  'Captação presencial sujeita a agendamento prévio em Araçatuba e região.',
+export const TECH_SERVICES: TechServiceOffer[] = [
+  {
+    id: 'landing-page',
+    name: 'Landing pages comerciais',
+    priceLabel: 'R$ 997',
+    description:
+      'Páginas de apresentação direta com foco em clareza da oferta, velocidade e conversão de contatos.',
+    diagnosticValue: 'landing-page',
+  },
+  {
+    id: 'site-institucional',
+    name: 'Sites institucionais',
+    priceLabel: 'R$ 1.497',
+    description:
+      'Estrutura completa para apresentar empresa, soluções, canais de atendimento e posicionamento no Google.',
+    diagnosticValue: 'site-institucional',
+  },
+  {
+    id: 'automacao',
+    name: 'Automações comerciais',
+    priceLabel: 'A partir de R$ 697',
+    description:
+      'Fluxos automatizados para captação, triagem inicial de contatos e encaminhamento comercial organizado.',
+    diagnosticValue: 'automacao-comercial',
+  },
+  {
+    id: 'loja-virtual',
+    name: 'Lojas virtuais',
+    priceLabel: 'Orçamento conforme escopo',
+    description:
+      'Catálogos digitais e e-commerce sob medida alinhados ao estoque e ao modelo de vendas da empresa.',
+    diagnosticValue: 'loja-virtual-sistemas',
+  },
+  {
+    id: 'sistemas-personalizados',
+    name: 'Aplicações e sistemas personalizados',
+    priceLabel: 'Orçamento conforme escopo',
+    description:
+      'Desenvolvimento de ferramentas digitais específicas e projetos sob demanda para rotinas particulares.',
+    diagnosticValue: 'loja-virtual-sistemas',
+  },
 ];
 
-export function getPlanById(planId: PlanId): CommercialPlan {
-  return COMMERCIAL_PLANS.find((plan) => plan.id === planId) ?? COMMERCIAL_PLANS[1];
-}
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: '01',
+    title: 'Diagnóstico',
+    description: 'Entendemos sua empresa, momento comercial e principais gargalos operacionais.',
+  },
+  {
+    step: '02',
+    title: 'Planejamento',
+    description: 'Identificamos as soluções adequadas entre marketing, CRM, ERP e tecnologia.',
+  },
+  {
+    step: '03',
+    title: 'Implantação',
+    description: 'Configuramos e organizamos cada frente contratada com clareza de escopo.',
+  },
+  {
+    step: '04',
+    title: 'Acompanhamento',
+    description: 'Ajudamos a manter sua estrutura funcionando e evoluindo conforme a operação cresce.',
+  },
+];
 
-export function getServiceById(serviceId: StandaloneServiceId): StandaloneService {
-  return STANDALONE_SERVICES.find((service) => service.id === serviceId) ?? STANDALONE_SERVICES[0];
-}
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'segmentos',
+    question: 'A CS22 atende qualquer segmento?',
+    answer:
+      'Sim. Atendemos pequenas e médias empresas de diferentes segmentos, como comércio, serviços, saúde, indústria e negócios locais. O mercado automotivo é uma de nossas especialidades comerciais, mas nossas soluções de marketing, CRM, ERP e tecnologia se adaptam a diversos modelos de operação.',
+  },
+  {
+    id: 'tudo-de-uma-vez',
+    question: 'Preciso contratar todas as soluções?',
+    answer:
+      'Não. Você pode iniciar apenas pela solução mais urgente para o momento da sua empresa — seja marketing digital, CRM, ERP ou o desenvolvimento de um site — e incorporar novas frentes gradualmente.',
+  },
+  {
+    id: 'somente-marketing',
+    question: 'Posso contratar somente marketing?',
+    answer:
+      'Sim. Os planos Start, Growth e Performance podem ser contratados de forma independente, com escopo mensal e taxa de implantação definidos em contrato.',
+  },
+  {
+    id: 'implantacao',
+    question: 'Como funciona a implantação?',
+    answer:
+      'Após o diagnóstico inicial e a definição do escopo, realizamos o levantamento de informações, configuração das ferramentas ou do planejamento visual e alinhamento de uso com a equipe antes da operação contínua.',
+  },
+  {
+    id: 'desenvolvimento-erp-crm',
+    question: 'O ERP e o CRM são desenvolvidos pela CS22?',
+    answer:
+      'A CS22 atua na oferta, implantação e estruturação das soluções CS22 Gestão (ERP) e CS22 Relacionamento (CRM) conforme módulos disponíveis. Eventuais integrações técnicas específicas com outros sistemas são analisadas separadamente quanto à compatibilidade.',
+  },
+  {
+    id: 'anuncios-incluidos',
+    question: 'Os anúncios estão incluídos?',
+    answer:
+      'Não. A verba paga diretamente às plataformas de mídia (como Meta Ads) não está incluída no valor mensal dos planos. No plano Performance, realizamos a gestão técnica e estratégica das campanhas utilizando o orçamento definido pelo cliente.',
+  },
+  {
+    id: 'site-separado',
+    question: 'Posso contratar um site separadamente?',
+    answer:
+      'Sim. Landing pages comerciais, sites institucionais, lojas virtuais, automações e sistemas sob medida podem ser contratados em projeto pontual sem obrigatoriedade de assinatura mensal de marketing.',
+  },
+  {
+    id: 'suporte',
+    question: 'Como funciona o suporte?',
+    answer:
+      'O atendimento é realizado diretamente com a equipe da CS22 em horário comercial por canais digitais, com escopo de acompanhamento e prazos de atendimento formalizados de acordo com a solução contratada.',
+  },
+];
 
-export function getSelectionSummary(selection: CommercialSelection): {
-  title: string;
-  priceText: string;
-} {
-  if (selection.kind === 'plan') {
-    const plan = getPlanById(selection.id);
-    return {
-      title: plan.name,
-      priceText: `${plan.priceLabel}${plan.periodLabel}`,
-    };
-  }
-  const service = getServiceById(selection.id);
-  return {
-    title: service.name,
-    priceText: service.priceLabel,
-  };
+export const SEGMENT_SUGGESTIONS: string[] = [
+  'Automotivo',
+  'Comércio e Varejo',
+  'Prestação de Serviços',
+  'Indústria e Distribuição',
+  'Saúde e Clínicas',
+  'Construção e Imobiliário',
+  'Outro segmento',
+];
+
+export const DIAGNOSTIC_NEED_OPTIONS: DiagnosticNeedOption[] = [
+  {
+    value: 'diagnostico-geral',
+    label: 'Diagnóstico completo — Quero avaliar o que faz mais sentido',
+    group: 'Avaliação Inicial',
+  },
+  {
+    value: 'marketing-start',
+    label: 'Marketing Digital — Plano Start (R$ 597/mês)',
+    group: 'Marketing Digital',
+  },
+  {
+    value: 'marketing-growth',
+    label: 'Marketing Digital — Plano Growth (R$ 897/mês)',
+    group: 'Marketing Digital',
+  },
+  {
+    value: 'marketing-performance',
+    label: 'Marketing Digital — Plano Performance (R$ 1.397/mês)',
+    group: 'Marketing Digital',
+  },
+  {
+    value: 'cs22-gestao-erp',
+    label: 'CS22 Gestão — ERP (A partir de R$ 149,90/mês, conforme segmento)',
+    group: 'Sistemas de Gestão',
+  },
+  {
+    value: 'cs22-relacionamento-crm',
+    label: 'CS22 Relacionamento — CRM (R$ 179,90/mês)',
+    group: 'Sistemas de Gestão',
+  },
+  {
+    value: 'combo-gestao-crm',
+    label: 'Combo Gestão + Relacionamento (A partir de R$ 299,90/mês, conforme segmento)',
+    group: 'Sistemas de Gestão',
+  },
+  {
+    value: 'landing-page',
+    label: 'Landing page comercial (R$ 997)',
+    group: 'Sites e Tecnologia',
+  },
+  {
+    value: 'site-institucional',
+    label: 'Site institucional (R$ 1.497)',
+    group: 'Sites e Tecnologia',
+  },
+  {
+    value: 'automacao-comercial',
+    label: 'Automação comercial (A partir de R$ 697)',
+    group: 'Sites e Tecnologia',
+  },
+  {
+    value: 'loja-virtual-sistemas',
+    label: 'Loja virtual ou sistema personalizado (Sob orçamento)',
+    group: 'Sites e Tecnologia',
+  },
+];
+
+export function getNeedLabel(value: DiagnosticNeedValue): string {
+  return (
+    DIAGNOSTIC_NEED_OPTIONS.find((item) => item.value === value)?.label ??
+    'Diagnóstico completo — Quero avaliar o que faz mais sentido'
+  );
 }
 
 export function stripNonDigits(value: string): string {
@@ -266,22 +482,30 @@ export function formatBrazilianPhone(raw: string): string {
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
-export function validateConsultationForm(
-  input: ConsultationFormInput,
-): ConsultationValidationResult {
-  const errors: ConsultationValidationErrors = {};
+export function validateDiagnosticForm(
+  input: DiagnosticFormInput,
+): DiagnosticValidationResult {
+  const errors: DiagnosticValidationErrors = {};
 
-  if (!input.storeName || input.storeName.trim().length < 2) {
-    errors.storeName = 'Informe o nome da sua loja ou concessionária.';
+  if (!input.name || input.name.trim().length < 2) {
+    errors.name = 'Informe seu nome completo.';
   }
 
-  if (!input.contactName || input.contactName.trim().length < 2) {
-    errors.contactName = 'Informe seu nome para atendimento.';
+  if (!input.companyName || input.companyName.trim().length < 2) {
+    errors.companyName = 'Informe o nome da sua empresa.';
   }
 
-  const phoneDigits = stripNonDigits(input.whatsapp || '');
-  if (phoneDigits.length < 10 || phoneDigits.length > 11) {
-    errors.whatsapp = 'Informe um WhatsApp válido com DDD (10 ou 11 dígitos).';
+  if (!input.segment || input.segment.trim().length < 2) {
+    errors.segment = 'Informe o segmento de atuação da empresa.';
+  }
+
+  const digits = stripNonDigits(input.whatsapp || '');
+  if (digits.length < 10 || digits.length > 11) {
+    errors.whatsapp = 'Informe um número de WhatsApp válido com DDD.';
+  }
+
+  if (!input.need) {
+    errors.need = 'Selecione a principal necessidade da sua empresa.';
   }
 
   return {
@@ -290,31 +514,88 @@ export function validateConsultationForm(
   };
 }
 
-export function buildDirectWhatsAppUrl(
-  message = 'Olá, equipe CS22 Marketing! Gostaria de saber mais sobre os serviços.',
-  whatsappNumber: string = CS22_CONTACT.whatsappDigits,
-): string {
-  const encoded = encodeURIComponent(message);
-  return `https://wa.me/${whatsappNumber}?text=${encoded}`;
+export function buildCrmLeadPayload(input: DiagnosticFormInput): CrmLeadPayload {
+  const digits = stripNonDigits(input.whatsapp).slice(0, 11);
+  return {
+    source: 'cs22-website',
+    submittedAt: new Date().toISOString(),
+    contact: {
+      name: input.name.trim(),
+      whatsappDigits: digits,
+      whatsappFormatted: formatBrazilianPhone(digits),
+    },
+    company: {
+      name: input.companyName.trim(),
+      segment: input.segment.trim(),
+    },
+    interest: {
+      needCode: input.need,
+      needLabel: getNeedLabel(input.need),
+    },
+  };
 }
 
-export function buildWhatsAppInquiryUrl(
-  input: ConsultationFormInput,
-  whatsappNumber: string = CS22_CONTACT.whatsappDigits,
+export function buildDiagnosticWhatsAppUrl(
+  input: DiagnosticFormInput,
+  whatsappNumber: string = CS22_CONTACT_CONFIG.whatsappDigits,
 ): string {
-  const summary = getSelectionSummary(input.selection);
   const lines = [
-    'Olá, equipe CS22 Marketing!',
-    `Loja: ${input.storeName.trim()}`,
-    `Responsável: ${input.contactName.trim()}`,
+    'Olá, equipe CS22! Gostaria de solicitar um diagnóstico para minha empresa.',
+    `Nome: ${input.name.trim()}`,
+    `Empresa: ${input.companyName.trim()}`,
+    `Segmento: ${input.segment.trim()}`,
     `WhatsApp: ${formatBrazilianPhone(input.whatsapp)}`,
-    `Interesse: ${summary.title} (${summary.priceText})`,
+    `Principal necessidade: ${getNeedLabel(input.need)}`,
   ];
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
-  if (input.notes && input.notes.trim().length > 0) {
-    lines.push(`Observações: ${input.notes.trim()}`);
+export function buildDirectWhatsAppUrl(
+  customMessage = 'Olá, equipe CS22! Gostaria de conhecer as soluções digitais para a minha empresa.',
+  whatsappNumber: string = CS22_CONTACT_CONFIG.whatsappDigits,
+): string {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(customMessage)}`;
+}
+
+export interface LeadSubmissionResult {
+  payload: CrmLeadPayload;
+  whatsappUrl: string;
+  crmSynced: boolean;
+}
+
+export async function dispatchDiagnosticToCrm(
+  input: DiagnosticFormInput,
+): Promise<LeadSubmissionResult> {
+  const payload = buildCrmLeadPayload(input);
+  const whatsappUrl = buildDiagnosticWhatsAppUrl(input);
+  const webhookUrl = CS22_TRACKING_CONFIG.crmWebhookUrl;
+
+  if (!webhookUrl) {
+    return {
+      payload,
+      whatsappUrl,
+      crmSynced: false,
+    };
   }
 
-  const encoded = encodeURIComponent(lines.join('\n'));
-  return `https://wa.me/${whatsappNumber}?text=${encoded}`;
+  try {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+    return {
+      payload,
+      whatsappUrl,
+      crmSynced: response.ok,
+    };
+  } catch {
+    return {
+      payload,
+      whatsappUrl,
+      crmSynced: false,
+    };
+  }
 }

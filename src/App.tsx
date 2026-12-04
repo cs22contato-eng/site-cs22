@@ -1,47 +1,25 @@
-import { MouseEvent, useEffect, useState } from 'react';
-import { AudienceSection, DifferentialSection } from './components/AudienceSection';
-import { ConsultationModal } from './components/ConsultationModal';
-import { FinalCtaFooter } from './components/FinalCtaFooter';
-import { GallerySection } from './components/GallerySection';
-import { GhostScrollProgress } from './components/GhostMotion';
+import { useEffect, useState } from 'react';
+import { DiagnosticFooterSection } from './components/DiagnosticFooterSection';
 import { HeroSection } from './components/HeroSection';
+import { MarketingPlansSection } from './components/MarketingPlansSection';
 import { Navbar } from './components/Navbar';
-import { PlansSection } from './components/PlansSection';
-import { ProblemSolutionSection } from './components/ProblemSolutionSection';
-import { StandaloneServicesSection } from './components/StandaloneServicesSection';
-import { SystemsBridgeSection } from './components/SystemsBridgeSection';
-import { SystemsPreviewPage } from './components/SystemsPreviewPage';
-import {
-  CommercialSelection,
-  PlanId,
-  StandaloneServiceId,
-} from './utils/cs22Logic';
+import { ProblemEcosystemSection } from './components/ProblemEcosystemSection';
+import { ProcessAboutFaqSection } from './components/ProcessAboutFaqSection';
+import { SystemsManagementSection } from './components/SystemsManagementSection';
+import { TechnologyIntegrationSection } from './components/TechnologyIntegrationSection';
+import { CS22_BRAND, CS22_TRACKING_CONFIG } from './config/siteConfig';
+import { initializeConfiguredTrackers, trackCs22Event } from './utils/analytics';
+import { DiagnosticNeedValue, getNeedLabel } from './utils/cs22Logic';
 
 export default function App() {
-  const [pathname, setPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname : '/',
-  );
-  const [modalSelection, setModalSelection] = useState<CommercialSelection>({
-    kind: 'plan',
-    id: 'presenca',
-  });
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const isSystemsRoute = normalizedPath === '/sistemas';
+  const [selectedNeed, setSelectedNeed] =
+    useState<DiagnosticNeedValue>('diagnostico-geral');
+  const [selectionTimestamp, setSelectionTimestamp] = useState<number>(0);
 
   useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname);
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+    document.title = CS22_BRAND.title;
 
-  useEffect(() => {
-    document.title = isSystemsRoute
-      ? 'CS22 Sistemas — Gestão e Presença Digital Automotiva'
-      : 'CS22 Marketing — Marketing Automotivo Profissional';
-
-    const currentUrl = window.location.origin + normalizedPath;
+    const currentUrl = window.location.origin + window.location.pathname;
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -57,92 +35,70 @@ export default function App() {
       document.head.appendChild(ogUrl);
     }
     ogUrl.content = currentUrl;
-  }, [isSystemsRoute, normalizedPath]);
 
-  const navigateTo = (targetPath: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
-      setPathname(targetPath);
+    if (CS22_TRACKING_CONFIG.searchConsoleToken) {
+      let gscMeta = document.querySelector<HTMLMetaElement>(
+        'meta[name="google-site-verification"]',
+      );
+      if (!gscMeta) {
+        gscMeta = document.createElement('meta');
+        gscMeta.name = 'google-site-verification';
+        document.head.appendChild(gscMeta);
+      }
+      gscMeta.content = CS22_TRACKING_CONFIG.searchConsoleToken;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
-  const openDefaultConsultation = () => {
-    setModalSelection({ kind: 'plan', id: 'presenca' });
-    setIsModalOpen(true);
-  };
+    initializeConfiguredTrackers();
+  }, []);
 
-  const handleSelectPlan = (planId: PlanId) => {
-    setModalSelection({ kind: 'plan', id: planId });
-    setIsModalOpen(true);
-  };
+  const navigateToDiagnostic = (
+    need: DiagnosticNeedValue = 'diagnostico-geral',
+    origin = 'cta',
+  ) => {
+    setSelectedNeed(need);
+    setSelectionTimestamp(Date.now());
+    trackCs22Event('diagnostic_request', origin, getNeedLabel(need));
 
-  const handleSelectService = (serviceId: StandaloneServiceId) => {
-    setModalSelection({ kind: 'service', id: serviceId });
-    setIsModalOpen(true);
+    const contactEl = document.getElementById('contato');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    window.setTimeout(() => {
+      const nameInput = document.getElementById('diag-name');
+      nameInput?.focus({ preventScroll: true });
+    }, 350);
   };
-
-  if (isSystemsRoute) {
-    return (
-      <>
-        <GhostScrollProgress />
-        <SystemsPreviewPage
-          onBackToMarketing={navigateTo('/')}
-          onOpenConsultation={openDefaultConsultation}
-        />
-        <ConsultationModal
-          isOpen={isModalOpen}
-          initialSelection={modalSelection}
-          onClose={() => setIsModalOpen(false)}
-        />
-      </>
-    );
-  }
 
   return (
-    <div className="ghost-canvas min-h-screen text-[#171B20]">
-      <GhostScrollProgress />
-
-      {/* Heavy optical refraction orbs, caustic prism beam, and architectural grid */}
-      <div className="ghost-orb ghost-orb-copper-top" aria-hidden="true" />
-      <div className="ghost-orb ghost-orb-silver-mid" aria-hidden="true" />
-      <div className="ghost-orb ghost-orb-copper-low" aria-hidden="true" />
-      <div className="ghost-caustic-beam" aria-hidden="true" />
-      <div className="ghost-grid-overlay fixed inset-0 z-0" aria-hidden="true" />
-
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Navbar onOpenConsultation={openDefaultConsultation} />
-
-        <main className="flex-1">
-          <HeroSection onOpenConsultation={openDefaultConsultation} />
-
-          <ProblemSolutionSection />
-
-          <GallerySection />
-
-          <AudienceSection />
-
-          <PlansSection
-            onSelectPlan={handleSelectPlan}
-            onFindMyPlan={openDefaultConsultation}
-          />
-
-          <StandaloneServicesSection onSelectService={handleSelectService} />
-
-          <DifferentialSection />
-
-          <SystemsBridgeSection onNavigateToSistemas={navigateTo('/sistemas')} />
-
-          <FinalCtaFooter onOpenConsultation={openDefaultConsultation} />
-        </main>
-      </div>
-
-      <ConsultationModal
-        isOpen={isModalOpen}
-        initialSelection={modalSelection}
-        onClose={() => setIsModalOpen(false)}
+    <div className="min-h-screen bg-white text-[#25282B]">
+      <Navbar
+        onRequestDiagnostic={(origin) =>
+          navigateToDiagnostic('diagnostico-geral', origin)
+        }
       />
+
+      <main>
+        <HeroSection
+          onStartDiagnostic={(origin) =>
+            navigateToDiagnostic('diagnostico-geral', origin)
+          }
+        />
+
+        <ProblemEcosystemSection />
+
+        <MarketingPlansSection onSelectNeed={navigateToDiagnostic} />
+
+        <SystemsManagementSection onSelectNeed={navigateToDiagnostic} />
+
+        <TechnologyIntegrationSection onSelectNeed={navigateToDiagnostic} />
+
+        <ProcessAboutFaqSection />
+
+        <DiagnosticFooterSection
+          selectedNeed={selectedNeed}
+          selectionTimestamp={selectionTimestamp}
+        />
+      </main>
     </div>
   );
 }

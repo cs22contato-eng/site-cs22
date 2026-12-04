@@ -1,114 +1,126 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  COMMERCIAL_PLANS,
-  COMMERCIAL_TERMS,
-  CS22_CONTACT,
-  GALLERY_VEHICLES,
-  STANDALONE_SERVICES,
+  buildCrmLeadPayload,
+  buildDiagnosticWhatsAppUrl,
   buildDirectWhatsAppUrl,
-  buildWhatsAppInquiryUrl,
+  ECOSYSTEM_PILLARS,
+  FAQ_ITEMS,
   formatBrazilianPhone,
-  getSelectionSummary,
-  validateConsultationForm,
+  MANAGEMENT_OFFERS,
+  MARKETING_NOTES,
+  MARKETING_PLANS,
+  PROBLEM_SITUATIONS,
+  PROCESS_STEPS,
+  TECH_SERVICES,
+  validateDiagnosticForm,
 } from './cs22Logic';
 
-test('gallery includes all three official CS22 automotive photographs', () => {
-  assert.equal(GALLERY_VEHICLES.length, 3);
-  const models = GALLERY_VEHICLES.map((v) => v.model);
-  assert.deepEqual(models, ['Volkswagen T-Cross', 'Hyundai Cinza', 'Nissan SUV']);
-});
-
-test('commercial plans provide Essencial, Presença (featured), and Performance with exact pricing', () => {
-  assert.equal(COMMERCIAL_PLANS.length, 3);
+test('problem situations, ecosystem pillars, and process steps match CS22 specification', () => {
+  assert.equal(PROBLEM_SITUATIONS.length, 4);
+  assert.equal(ECOSYSTEM_PILLARS.length, 4);
   assert.deepEqual(
-    COMMERCIAL_PLANS.map((p) => [p.name, p.priceLabel]),
-    [
-      ['PLANO ESSENCIAL', 'R$ 397,00'],
-      ['PLANO PRESENÇA', 'R$ 597,00'],
-      ['PLANO PERFORMANCE', 'R$ 897,00'],
-    ],
+    ECOSYSTEM_PILLARS.map((p) => p.title),
+    ['Marketing', 'Relacionamento', 'Gestão', 'Tecnologia'],
   );
-  const featured = COMMERCIAL_PLANS.filter((p) => p.featured);
-  assert.equal(featured.length, 1);
-  assert.equal(featured[0].id, 'presenca');
-  assert.equal(featured[0].badgeLabel, 'MAIS CONTRATADO');
-});
-
-test('standalone services include all six official services and prices', () => {
-  assert.equal(STANDALONE_SERVICES.length, 6);
+  assert.equal(PROCESS_STEPS.length, 4);
   assert.deepEqual(
-    STANDALONE_SERVICES.map((s) => [s.name, s.priceLabel]),
-    [
-      ['Fotografia de veículo', 'R$ 45,00'],
-      ['Pacote de 10 veículos fotografados', 'R$ 350,00'],
-      ['Vídeo comercial de veículo', 'R$ 179,00'],
-      ['Edição de vídeo fornecido pelo cliente', 'R$ 79,00'],
-      ['Produção de conteúdo presencial', 'A partir de R$ 250,00'],
-      ['Arte comercial avulsa', 'R$ 35,00'],
-    ],
+    PROCESS_STEPS.map((s) => s.title),
+    ['Diagnóstico', 'Planejamento', 'Implantação', 'Acompanhamento'],
   );
-  assert.equal(COMMERCIAL_TERMS.length, 5);
 });
 
-test('getSelectionSummary resolves both monthly plans and standalone services', () => {
-  assert.deepEqual(getSelectionSummary({ kind: 'plan', id: 'presenca' }), {
-    title: 'PLANO PRESENÇA',
-    priceText: 'R$ 597,00/mês',
-  });
-  assert.deepEqual(getSelectionSummary({ kind: 'service', id: 'pacote-10-veiculos' }), {
-    title: 'Pacote de 10 veículos fotografados',
-    priceText: 'R$ 350,00',
-  });
+test('marketing plans include Start, Growth (featured), Performance, exact pricing, and disclaimers', () => {
+  assert.equal(MARKETING_PLANS.length, 3);
+  const start = MARKETING_PLANS.find((p) => p.id === 'start');
+  const growth = MARKETING_PLANS.find((p) => p.id === 'growth');
+  const performance = MARKETING_PLANS.find((p) => p.id === 'performance');
+
+  assert.equal(start?.monthlyPrice, 'R$ 597/mês');
+  assert.equal(start?.setupFee, 'Implantação: R$ 397');
+  assert.equal(growth?.monthlyPrice, 'R$ 897/mês');
+  assert.equal(growth?.setupFee, 'Implantação: R$ 497');
+  assert.equal(growth?.featured, true);
+  assert.equal(performance?.monthlyPrice, 'R$ 1.397/mês');
+  assert.equal(performance?.setupFee, 'Implantação: R$ 697');
+  assert.equal(MARKETING_NOTES.length, 3);
 });
 
-test('formatBrazilianPhone formats 10 and 11 digit numbers', () => {
-  assert.equal(formatBrazilianPhone('18999998888'), '(18) 99999-8888');
-  assert.equal(formatBrazilianPhone('1836221100'), '(18) 3622-1100');
-  assert.equal(formatBrazilianPhone(''), '');
+test('management offers include ERP, CRM, and Combo with exact pricing', () => {
+  assert.equal(MANAGEMENT_OFFERS.length, 3);
+  const erp = MANAGEMENT_OFFERS.find((o) => o.id === 'erp');
+  const crm = MANAGEMENT_OFFERS.find((o) => o.id === 'crm');
+  const combo = MANAGEMENT_OFFERS.find((o) => o.id === 'combo-gestao-crm');
+
+  assert.equal(erp?.monthlyPrice, 'A partir de R$ 149,90/mês');
+  assert.equal(erp?.pricingCondition, 'De acordo com o segmento');
+  assert.equal(erp?.setupLabel, 'Implantação: R$ 297');
+  assert.equal(crm?.monthlyPrice, 'R$ 179,90/mês');
+  assert.equal(crm?.setupLabel, 'Implantação: R$ 397');
+  assert.equal(combo?.monthlyPrice, 'A partir de R$ 299,90/mês');
+  assert.equal(combo?.pricingCondition, 'De acordo com o segmento');
+  assert.equal(combo?.setupLabel, 'Implantação conjunta: R$ 597');
 });
 
-test('validateConsultationForm rejects empty or invalid inputs and accepts valid data', () => {
-  const invalid = validateConsultationForm({
-    storeName: '',
-    contactName: 'A',
-    whatsapp: '1234',
-    selection: { kind: 'plan', id: 'presenca' },
+test('tech services and FAQ match all required items', () => {
+  assert.equal(TECH_SERVICES.length, 5);
+  assert.equal(TECH_SERVICES[0].priceLabel, 'R$ 997');
+  assert.equal(TECH_SERVICES[1].priceLabel, 'R$ 1.497');
+  assert.equal(TECH_SERVICES[2].priceLabel, 'A partir de R$ 697');
+  assert.equal(FAQ_ITEMS.length, 8);
+});
+
+test('formatBrazilianPhone masks 10 and 11 digit phone numbers cleanly', () => {
+  assert.equal(formatBrazilianPhone('18991621455'), '(18) 99162-1455');
+  assert.equal(formatBrazilianPhone('1836221010'), '(18) 3622-1010');
+});
+
+test('validateDiagnosticForm rejects invalid inputs and accepts complete entries', () => {
+  const invalid = validateDiagnosticForm({
+    name: '',
+    companyName: '',
+    segment: '',
+    whatsapp: '123',
+    need: 'diagnostico-geral',
   });
   assert.equal(invalid.isValid, false);
-  assert.ok(invalid.errors.storeName);
-  assert.ok(invalid.errors.contactName);
+  assert.ok(invalid.errors.name);
+  assert.ok(invalid.errors.companyName);
+  assert.ok(invalid.errors.segment);
   assert.ok(invalid.errors.whatsapp);
 
-  const valid = validateConsultationForm({
-    storeName: 'Auto Prime Araçatuba',
-    contactName: 'Carlos Silva',
-    whatsapp: '18999998888',
-    selection: { kind: 'plan', id: 'presenca' },
+  const valid = validateDiagnosticForm({
+    name: 'Mariana Costa',
+    companyName: 'Grupo Horizonte',
+    segment: 'Comércio e Varejo',
+    whatsapp: '18991621455',
+    need: 'combo-gestao-crm',
   });
   assert.equal(valid.isValid, true);
   assert.deepEqual(valid.errors, {});
 });
 
-test('buildWhatsAppInquiryUrl encodes store, selected service/plan, and price cleanly', () => {
-  const url = buildWhatsAppInquiryUrl({
-    storeName: 'Garagem Central',
-    contactName: 'Marcos',
-    whatsapp: '18988776655',
-    selection: { kind: 'service', id: 'video-veiculo' },
-    notes: 'Agendar para terça-feira.',
-  });
-  assert.ok(url.startsWith('https://wa.me/5518991621455?text='));
-  const decoded = decodeURIComponent(url.split('?text=')[1]);
-  assert.ok(decoded.includes('Garagem Central'));
-  assert.ok(decoded.includes('Vídeo comercial de veículo (R$ 179,00)'));
-  assert.ok(decoded.includes('(18) 98877-6655'));
-});
+test('CRM payload and WhatsApp URL builders format structured inquiry cleanly', () => {
+  const input = {
+    name: 'Mariana Costa',
+    companyName: 'Grupo Horizonte',
+    segment: 'Automotivo',
+    whatsapp: '18991621455',
+    need: 'marketing-growth' as const,
+  };
+  const payload = buildCrmLeadPayload(input);
+  assert.equal(payload.source, 'cs22-website');
+  assert.equal(payload.company.name, 'Grupo Horizonte');
+  assert.equal(payload.contact.whatsappFormatted, '(18) 99162-1455');
+  assert.match(payload.interest.needLabel, /Growth/);
 
-test('CS22 official WhatsApp and Instagram contact targets are configured correctly', () => {
-  assert.equal(CS22_CONTACT.whatsappDigits, '5518991621455');
-  assert.equal(CS22_CONTACT.whatsappDisplay, '(18) 99162-1455');
-  assert.equal(CS22_CONTACT.instagramHandle, '@cs22.tech');
-  assert.equal(CS22_CONTACT.instagramUrl, 'https://www.instagram.com/cs22.tech/');
-  assert.ok(buildDirectWhatsAppUrl().startsWith('https://wa.me/5518991621455?text='));
+  const waUrl = buildDiagnosticWhatsAppUrl(input);
+  assert.match(waUrl, /^https:\/\/wa\.me\/5518991621455\?text=/);
+  const decoded = decodeURIComponent(waUrl);
+  assert.match(decoded, /Mariana Costa/);
+  assert.match(decoded, /Grupo Horizonte/);
+  assert.match(decoded, /Automotivo/);
+
+  const directUrl = buildDirectWhatsAppUrl();
+  assert.match(directUrl, /^https:\/\/wa\.me\/5518991621455\?text=/);
 });

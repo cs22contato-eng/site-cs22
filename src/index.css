@@ -2,27 +2,33 @@
 
 /* ==========================================================================
    CS22 — TECNOLOGIA QUE IMPULSIONA NEGÓCIOS
-   Paleta: Branco (#FFFFFF · 65%), Prata/Gelo (#F5F6F7 / #D9DDE1 · 20%),
-           Grafite (#25282B · 10%), Cobre (#B87950 / #D2A17F · 5%)
+   Paleta oficial:
+   - Grafite profundo: #292B2D (~30%)
+   - Branco-gelo:      #F5F6F7 (~30%)
+   - Azul tecnológico: #3978B9 (~20%)
+   - Prata:            #D9DDE0 (~12%)
+   - Cobre:            #B87348 (~8%)
    ========================================================================== */
 :root {
-  --cs-white: #FFFFFF;
+  --cs-graphite: #292B2D;
+  --cs-graphite-elevated: #323538;
   --cs-ice: #F5F6F7;
-  --cs-silver: #D9DDE1;
-  --cs-gray-mid: #AEB5BC;
-  --cs-graphite: #25282B;
+  --cs-white: #FFFFFF;
+  --cs-blue: #3978B9;
+  --cs-blue-deep: #2B5F96;
+  --cs-blue-soft: #6BA2DB;
+  --cs-silver: #D9DDE0;
   --cs-slate: #4B5259;
-  --cs-copper: #B87950;
-  --cs-copper-light: #D2A17F;
-  --cs-copper-ink: #8E5532;
-  --cs-copper-dark: #7A4728;
+  --cs-copper: #B87348;
+  --cs-copper-ink: #96552F;
+  --cs-copper-soft: #E0A27A;
 
   --cs-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    background-color: var(--cs-white);
+    background-color: var(--cs-ice);
     color: var(--cs-graphite);
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
@@ -30,7 +36,7 @@
   }
 
   body {
-    background-color: var(--cs-white);
+    background-color: var(--cs-ice);
     color: var(--cs-graphite);
     overflow-x: clip;
   }
@@ -41,18 +47,20 @@
   }
 }
 
-/* Superfícies translúcidas discretas & bordas delicadas */
+/* Cabeçalho vidro fosco preservando leitura da logo original */
 .cs22-glass-header {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border-bottom: 1px solid rgba(217, 221, 225, 0.9);
+  background: rgba(245, 246, 247, 0.86);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  border-bottom: 1px solid rgba(217, 221, 224, 0.92);
+  box-shadow: 0 8px 28px -20px rgba(41, 43, 45, 0.2);
 }
 
+/* Superfície sólida clara */
 .cs22-surface-card {
   background-color: #FFFFFF;
-  border: 1px solid #D9DDE1;
-  box-shadow: 0 12px 32px -18px rgba(37, 40, 43, 0.12);
+  border: 1px solid #D9DDE0;
+  box-shadow: 0 14px 34px -20px rgba(41, 43, 45, 0.14);
   transition:
     transform 180ms var(--cs-ease),
     border-color 180ms var(--cs-ease),
@@ -61,17 +69,18 @@
 
 .cs22-surface-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(184, 121, 80, 0.65);
-  box-shadow: 0 18px 40px -18px rgba(37, 40, 43, 0.16);
+  border-color: rgba(57, 120, 185, 0.55);
+  box-shadow: 0 20px 42px -20px rgba(41, 43, 45, 0.2);
 }
 
+/* Glassmorphism sobre superfícies claras */
 .cs22-glass-card {
   background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(12px) saturate(135%);
-  -webkit-backdrop-filter: blur(12px) saturate(135%);
-  border: 1px solid #D9DDE1;
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(217, 221, 224, 0.95);
   box-shadow:
-    0 12px 28px -16px rgba(37, 40, 43, 0.1),
+    0 16px 36px -20px rgba(41, 43, 45, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition:
     transform 180ms var(--cs-ease),
@@ -81,18 +90,65 @@
 
 .cs22-glass-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(184, 121, 80, 0.55);
+  border-color: rgba(57, 120, 185, 0.55);
   box-shadow:
-    0 18px 36px -16px rgba(37, 40, 43, 0.14),
+    0 22px 44px -20px rgba(57, 120, 185, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
-.cs22-featured-card {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F4 100%);
-  border: 1.5px solid #B87950;
+/* Glassmorphism sobre superfícies escuras (#292B2D Grafite Profundo) */
+.cs22-glass-dark {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(217, 221, 224, 0.16);
   box-shadow:
-    0 20px 44px -20px rgba(184, 121, 80, 0.25),
-    0 8px 20px -12px rgba(37, 40, 43, 0.1);
+    0 20px 44px -22px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    transform 180ms var(--cs-ease),
+    border-color 180ms var(--cs-ease),
+    box-shadow 180ms var(--cs-ease);
+}
+
+.cs22-glass-dark:hover {
+  transform: translateY(-2px);
+  border-color: rgba(57, 120, 185, 0.6);
+  box-shadow:
+    0 24px 48px -20px rgba(57, 120, 185, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Card em destaque tecnológico (#3978B9) */
+.cs22-featured-tech {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F6FB 100%);
+  border: 1.5px solid #3978B9;
+  box-shadow:
+    0 22px 46px -22px rgba(57, 120, 185, 0.3),
+    0 8px 20px -12px rgba(41, 43, 45, 0.1);
+  transition:
+    transform 180ms var(--cs-ease),
+    box-shadow 180ms var(--cs-ease);
+}
+
+.cs22-featured-tech:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 26px 52px -20px rgba(57, 120, 185, 0.38),
+    0 10px 24px -12px rgba(41, 43, 45, 0.12);
+}
+
+/* Card em destaque assinatura cobre (#B87348) */
+.cs22-featured-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF7F4 100%);
+  border: 1.5px solid #B87348;
+  box-shadow:
+    0 20px 44px -20px rgba(184, 115, 72, 0.24),
+    0 8px 20px -12px rgba(41, 43, 45, 0.1);
   transition:
     transform 180ms var(--cs-ease),
     box-shadow 180ms var(--cs-ease);
@@ -101,18 +157,47 @@
 .cs22-featured-card:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 24px 52px -18px rgba(184, 121, 80, 0.32),
-    0 10px 24px -12px rgba(37, 40, 43, 0.12);
+    0 24px 52px -18px rgba(184, 115, 72, 0.32),
+    0 10px 24px -12px rgba(41, 43, 45, 0.12);
 }
 
-/* Botões cobre metálico alinhados ao tom da logo CS22 */
-.cs22-btn-primary {
-  background: linear-gradient(135deg, #C7591E 0%, #A44413 100%);
-  color: #FFFFFF;
-  border: 1px solid #B54D17;
+/* Card destaque em seção escura (#292B2D) */
+.cs22-featured-glass-dark {
+  background:
+    linear-gradient(
+      155deg,
+      rgba(57, 120, 185, 0.24) 0%,
+      rgba(41, 43, 45, 0.96) 100%
+    ),
+    #292B2D;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1.5px solid rgba(57, 120, 185, 0.65);
   box-shadow:
-    0 12px 26px -12px rgba(180, 75, 21, 0.52),
-    inset 0 1px 0 rgba(255, 224, 198, 0.35);
+    0 24px 50px -22px rgba(57, 120, 185, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition:
+    transform 180ms var(--cs-ease),
+    border-color 180ms var(--cs-ease),
+    box-shadow 180ms var(--cs-ease);
+}
+
+.cs22-featured-glass-dark:hover {
+  transform: translateY(-2px);
+  border-color: #6BA2DB;
+  box-shadow:
+    0 28px 56px -20px rgba(57, 120, 185, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* Botões principais — Azul Tecnológico (#3978B9) com contraste WCAG AA */
+.cs22-btn-primary {
+  background: linear-gradient(135deg, #3978B9 0%, #2B5F96 100%);
+  color: #FFFFFF;
+  border: 1px solid #2F68A3;
+  box-shadow:
+    0 12px 26px -12px rgba(57, 120, 185, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transition:
     transform 180ms var(--cs-ease),
     filter 180ms var(--cs-ease),
@@ -123,17 +208,18 @@
   transform: translateY(-1px);
   filter: brightness(1.06);
   box-shadow:
-    0 16px 32px -12px rgba(196, 86, 28, 0.6),
-    inset 0 1px 0 rgba(255, 224, 198, 0.45);
+    0 16px 32px -12px rgba(57, 120, 185, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
+/* Botão assinatura Cobre (#B87348 escurecido para contraste AA >= 4.8:1) */
 .cs22-btn-copper {
-  background: linear-gradient(135deg, #D56422 0%, #B24A14 100%);
+  background: linear-gradient(135deg, #B87348 0%, #96552F 100%);
   color: #FFFFFF;
-  border: 1px solid #C6581D;
+  border: 1px solid #A46139;
   box-shadow:
-    0 12px 28px -10px rgba(198, 88, 29, 0.56),
-    inset 0 1px 0 rgba(255, 228, 204, 0.42);
+    0 12px 26px -10px rgba(184, 115, 72, 0.48),
+    inset 0 1px 0 rgba(255, 232, 214, 0.35);
   transition:
     transform 180ms var(--cs-ease),
     filter 180ms var(--cs-ease),
@@ -144,14 +230,16 @@
   transform: translateY(-1px);
   filter: brightness(1.06);
   box-shadow:
-    0 16px 34px -10px rgba(213, 100, 34, 0.64),
-    inset 0 1px 0 rgba(255, 228, 204, 0.52);
+    0 16px 32px -10px rgba(184, 115, 72, 0.58),
+    inset 0 1px 0 rgba(255, 232, 214, 0.45);
 }
 
+/* Botão secundário em fundo claro */
 .cs22-btn-secondary {
-  background-color: #FFFFFF;
-  color: #25282B;
-  border: 1px solid #D28B5D;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #292B2D;
+  border: 1px solid #D9DDE0;
+  backdrop-filter: blur(8px);
   transition:
     transform 180ms var(--cs-ease),
     border-color 180ms var(--cs-ease),
@@ -161,9 +249,42 @@
 
 .cs22-btn-secondary:hover {
   transform: translateY(-1px);
-  border-color: #B24A14;
-  background-color: #FFF7F2;
-  color: #9F4314;
+  border-color: #3978B9;
+  background-color: #F0F6FC;
+  color: #2B5F96;
+}
+
+/* Botão vidro em fundo escuro (#292B2D) */
+.cs22-btn-glass-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F5F6F7;
+  border: 1px solid rgba(217, 221, 224, 0.25);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 180ms var(--cs-ease),
+    border-color 180ms var(--cs-ease),
+    background-color 180ms var(--cs-ease);
+}
+
+.cs22-btn-glass-dark:hover {
+  transform: translateY(-1px);
+  border-color: #6BA2DB;
+  background: rgba(57, 120, 185, 0.22);
+}
+
+/* Grade arquitetônica sutil para áreas tecnológicas */
+.cs22-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(217, 221, 224, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 221, 224, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.cs22-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(41, 43, 45, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(41, 43, 45, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
 .cs22-hairline {
@@ -172,11 +293,15 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    #D9DDE1 20%,
-    rgba(184, 121, 80, 0.45) 50%,
-    #D9DDE1 80%,
+    #D9DDE0 20%,
+    rgba(57, 120, 185, 0.45) 50%,
+    #D9DDE0 80%,
     transparent 100%
   );
+}
+
+.cs22-comparison-card:hover {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,18 +310,28 @@
   }
   .cs22-surface-card,
   .cs22-glass-card,
+  .cs22-glass-dark,
+  .cs22-featured-tech,
   .cs22-featured-card,
+  .cs22-featured-glass-dark,
+  .cs22-comparison-card,
+  .cs22-reveal-row,
   .cs22-btn-primary,
   .cs22-btn-copper,
-  .cs22-btn-secondary {
+  .cs22-btn-secondary,
+  .cs22-btn-glass-dark {
     transition: none;
   }
   .cs22-surface-card:hover,
   .cs22-glass-card:hover,
+  .cs22-glass-dark:hover,
+  .cs22-featured-tech:hover,
   .cs22-featured-card:hover,
+  .cs22-featured-glass-dark:hover,
   .cs22-btn-primary:hover,
   .cs22-btn-copper:hover,
-  .cs22-btn-secondary:hover {
+  .cs22-btn-secondary:hover,
+  .cs22-btn-glass-dark:hover {
     transform: none;
   }
 }

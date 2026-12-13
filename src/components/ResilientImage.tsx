@@ -10,7 +10,7 @@ export function ResilientImage({
   alt,
   className = '',
   fallbackLabel,
-  loading = 'lazy',
+  loading = 'eager',
   decoding = 'async',
   ...rest
 }: ResilientImageProps) {
@@ -21,9 +21,9 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt || fallbackLabel || 'Visual CS22'}
-        className={`flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#FFFFFF] via-[#F5F6F7] to-[#E6E9ED] p-6 text-center text-[#25282B] ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#FFFFFF] via-[#F5F6F7] to-[#E6E9ED] p-6 text-center text-[#292B2D] ${className}`}
       >
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#B87950]/40 bg-white text-[#8E5532] shadow-sm">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#3978B9]/40 bg-white text-[#3978B9] shadow-sm">
           <Layers className="h-5 w-5" aria-hidden="true" />
         </div>
         <span className="max-w-xs text-xs font-semibold tracking-wide text-[#4B5259]">

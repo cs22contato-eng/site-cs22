@@ -1,73 +1,104 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  buildCrmLeadPayload,
   buildDiagnosticWhatsAppUrl,
   buildDirectWhatsAppUrl,
-  ECOSYSTEM_PILLARS,
-  FAQ_ITEMS,
+  buildMarketingLeadPayload,
+  buildServiceWhatsAppUrl,
+  DIAGNOSTIC_NEED_OPTIONS,
   formatBrazilianPhone,
-  MANAGEMENT_OFFERS,
-  MARKETING_NOTES,
+  MARKETING_ADDONS,
+  MARKETING_CAPABILITIES,
+  MARKETING_COMPARISON_ROWS,
+  MARKETING_FAQ_ITEMS,
+  MARKETING_LIMITS,
+  MARKETING_METHODOLOGY,
+  MARKETING_ONBOARDING_STEPS,
   MARKETING_PLANS,
-  PROBLEM_SITUATIONS,
-  PROCESS_STEPS,
-  TECH_SERVICES,
+  MARKETING_PROBLEMS,
+  MARKETING_SERVICE_CATEGORIES,
+  SEGMENT_SUGGESTIONS,
   validateDiagnosticForm,
 } from './cs22Logic';
 
-test('problem situations, ecosystem pillars, and process steps match CS22 specification', () => {
-  assert.equal(PROBLEM_SITUATIONS.length, 4);
-  assert.equal(ECOSYSTEM_PILLARS.length, 4);
-  assert.deepEqual(
-    ECOSYSTEM_PILLARS.map((p) => p.title),
-    ['Marketing', 'Relacionamento', 'Gestão', 'Tecnologia'],
-  );
-  assert.equal(PROCESS_STEPS.length, 4);
-  assert.deepEqual(
-    PROCESS_STEPS.map((s) => s.title),
-    ['Diagnóstico', 'Planejamento', 'Implantação', 'Acompanhamento'],
-  );
-});
-
-test('marketing plans include Start, Growth (featured), Performance, exact pricing, and disclaimers', () => {
+test('Marketing plans, comparison matrix, and add-ons match exact pricing and structure', () => {
   assert.equal(MARKETING_PLANS.length, 3);
-  const start = MARKETING_PLANS.find((p) => p.id === 'start');
-  const growth = MARKETING_PLANS.find((p) => p.id === 'growth');
-  const performance = MARKETING_PLANS.find((p) => p.id === 'performance');
+  assert.equal(MARKETING_PLANS[0].name, 'Presença Digital');
+  assert.equal(MARKETING_PLANS[0].monthlyPrice, 'R$ 397,00/mês');
+  assert.equal(MARKETING_PLANS[0].deliverables.length, 6);
 
-  assert.equal(start?.monthlyPrice, 'R$ 597/mês');
-  assert.equal(start?.setupFee, 'Implantação: R$ 397');
-  assert.equal(growth?.monthlyPrice, 'R$ 897/mês');
-  assert.equal(growth?.setupFee, 'Implantação: R$ 497');
-  assert.equal(growth?.featured, true);
-  assert.equal(performance?.monthlyPrice, 'R$ 1.397/mês');
-  assert.equal(performance?.setupFee, 'Implantação: R$ 697');
-  assert.equal(MARKETING_NOTES.length, 3);
+  assert.equal(MARKETING_PLANS[1].name, 'Presença + Conteúdo');
+  assert.equal(MARKETING_PLANS[1].monthlyPrice, 'R$ 597,00/mês');
+  assert.equal(MARKETING_PLANS[1].deliverables.length, 6);
+
+  assert.equal(MARKETING_PLANS[2].name, 'Presença + Conteúdo + Comercial');
+  assert.equal(MARKETING_PLANS[2].monthlyPrice, 'R$ 897,00/mês');
+  assert.equal(MARKETING_PLANS[2].deliverables.length, 7);
+
+  MARKETING_PLANS.forEach((plan) => {
+    assert.ok(plan.recommendedProfile.length > 20);
+    assert.equal(plan.practicalBenefits.length, 3);
+    assert.ok(plan.limitNote.length > 20);
+    assert.ok(plan.ctaLabel.length > 10);
+  });
+
+  assert.equal(MARKETING_COMPARISON_ROWS.length, 7);
+
+  assert.equal(MARKETING_ADDONS.length, 4);
+  assert.deepEqual(
+    MARKETING_ADDONS.map((a) => [a.name, a.priceLabel]),
+    [
+      ['Captação presencial avulsa', 'R$ 220,00'],
+      ['Vídeo curto avulso', 'R$ 100,00'],
+      ['Gestão de tráfego pago', 'R$ 397,00/mês'],
+      ['Identidade visual básica', 'R$ 597,00'],
+    ],
+  );
+  assert.match(MARKETING_ADDONS[2].limitNote ?? '', /paga separadamente pelo cliente/i);
 });
 
-test('management offers include ERP, CRM, and Combo with exact pricing', () => {
-  assert.equal(MANAGEMENT_OFFERS.length, 3);
-  const erp = MANAGEMENT_OFFERS.find((o) => o.id === 'erp');
-  const crm = MANAGEMENT_OFFERS.find((o) => o.id === 'crm');
-  const combo = MANAGEMENT_OFFERS.find((o) => o.id === 'combo-gestao-crm');
-
-  assert.equal(erp?.monthlyPrice, 'A partir de R$ 149,90/mês');
-  assert.equal(erp?.pricingCondition, 'De acordo com o segmento');
-  assert.equal(erp?.setupLabel, 'Implantação: R$ 297');
-  assert.equal(crm?.monthlyPrice, 'R$ 179,90/mês');
-  assert.equal(crm?.setupLabel, 'Implantação: R$ 397');
-  assert.equal(combo?.monthlyPrice, 'A partir de R$ 299,90/mês');
-  assert.equal(combo?.pricingCondition, 'De acordo com o segmento');
-  assert.equal(combo?.setupLabel, 'Implantação conjunta: R$ 597');
+test('Marketing portfolio categories, methodology, 10-step onboarding, 7 operational rules, and FAQs match spec', () => {
+  assert.equal(MARKETING_PROBLEMS.length, 4);
+  assert.equal(MARKETING_CAPABILITIES.length, 7);
+  assert.equal(MARKETING_METHODOLOGY.length, 4);
+  assert.equal(MARKETING_SERVICE_CATEGORIES.length, 4);
+  assert.deepEqual(
+    MARKETING_SERVICE_CATEGORIES.map((c) => `${c.code}: ${c.name}`),
+    [
+      'A: Gestão de presença digital',
+      'B: Produção de conteúdo',
+      'C: Estratégia e campanhas',
+      'D: Tráfego pago',
+    ],
+  );
+  assert.match(
+    MARKETING_SERVICE_CATEGORIES[3].explicitNote ?? '',
+    /verba de anúncios é paga diretamente pelo cliente/i,
+  );
+  assert.equal(MARKETING_ONBOARDING_STEPS.length, 10);
+  assert.equal(MARKETING_LIMITS.length, 7);
+  assert.equal(MARKETING_FAQ_ITEMS.length, 6);
 });
 
-test('tech services and FAQ match all required items', () => {
-  assert.equal(TECH_SERVICES.length, 5);
-  assert.equal(TECH_SERVICES[0].priceLabel, 'R$ 997');
-  assert.equal(TECH_SERVICES[1].priceLabel, 'R$ 1.497');
-  assert.equal(TECH_SERVICES[2].priceLabel, 'A partir de R$ 697');
-  assert.equal(FAQ_ITEMS.length, 8);
+test('Site excludes ERP, CRM, Gestão Empresarial, sector bias, and ungrounded hype claims', () => {
+  const serialized = JSON.stringify({
+    MARKETING_PROBLEMS,
+    MARKETING_CAPABILITIES,
+    MARKETING_METHODOLOGY,
+    MARKETING_SERVICE_CATEGORIES,
+    MARKETING_PLANS,
+    MARKETING_COMPARISON_ROWS,
+    MARKETING_ADDONS,
+    MARKETING_ONBOARDING_STEPS,
+    MARKETING_LIMITS,
+    MARKETING_FAQ_ITEMS,
+    DIAGNOSTIC_NEED_OPTIONS,
+    SEGMENT_SUGGESTIONS,
+  }).toLowerCase();
+
+  assert.equal(/\berp\b|\bcrm\b|bpo|diagnóstico empresarial|acompanhamento de gestão/.test(serialized), false);
+  assert.equal(/automotiv|ve[ií]culo|concession[aá]ria|garagem/.test(serialized), false);
+  assert.equal(/viraliza|faturamento garantido|vendas garantidas/.test(serialized), false);
 });
 
 test('formatBrazilianPhone masks 10 and 11 digit phone numbers cleanly', () => {
@@ -81,7 +112,7 @@ test('validateDiagnosticForm rejects invalid inputs and accepts complete entries
     companyName: '',
     segment: '',
     whatsapp: '123',
-    need: 'diagnostico-geral',
+    need: 'marketing-diagnostico-geral',
   });
   assert.equal(invalid.isValid, false);
   assert.ok(invalid.errors.name);
@@ -94,32 +125,35 @@ test('validateDiagnosticForm rejects invalid inputs and accepts complete entries
     companyName: 'Grupo Horizonte',
     segment: 'Comércio e Varejo',
     whatsapp: '18991621455',
-    need: 'combo-gestao-crm',
+    need: 'marketing-presenca-conteudo',
   });
   assert.equal(valid.isValid, true);
   assert.deepEqual(valid.errors, {});
 });
 
-test('CRM payload and WhatsApp URL builders format structured inquiry cleanly', () => {
+test('Marketing lead payload and contextual WhatsApp URL builders format messages accurately', () => {
   const input = {
     name: 'Mariana Costa',
     companyName: 'Grupo Horizonte',
-    segment: 'Automotivo',
+    segment: 'Prestação de Serviços',
     whatsapp: '18991621455',
-    need: 'marketing-growth' as const,
+    need: 'marketing-presenca-digital' as const,
   };
-  const payload = buildCrmLeadPayload(input);
-  assert.equal(payload.source, 'cs22-website');
+  const payload = buildMarketingLeadPayload(input);
+  assert.equal(payload.source, 'cs22-marketing-website');
   assert.equal(payload.company.name, 'Grupo Horizonte');
   assert.equal(payload.contact.whatsappFormatted, '(18) 99162-1455');
-  assert.match(payload.interest.needLabel, /Growth/);
+  assert.match(payload.interest.needLabel, /Presença Digital/);
 
   const waUrl = buildDiagnosticWhatsAppUrl(input);
   assert.match(waUrl, /^https:\/\/wa\.me\/5518991621455\?text=/);
   const decoded = decodeURIComponent(waUrl);
   assert.match(decoded, /Mariana Costa/);
   assert.match(decoded, /Grupo Horizonte/);
-  assert.match(decoded, /Automotivo/);
+  assert.match(decoded, /Marketing e Presença Digital/);
+
+  const serviceUrl = buildServiceWhatsAppUrl(MARKETING_PLANS[0].whatsappMessage);
+  assert.match(decodeURIComponent(serviceUrl), /Presença Digital/i);
 
   const directUrl = buildDirectWhatsAppUrl();
   assert.match(directUrl, /^https:\/\/wa\.me\/5518991621455\?text=/);

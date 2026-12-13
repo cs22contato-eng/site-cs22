@@ -7,9 +7,9 @@ const env: Record<string, string | undefined> =
 export const CS22_BRAND = {
   name: 'CS22',
   slogan: 'Tecnologia que impulsiona negócios.',
-  title: 'CS22 — Soluções Digitais para Negócios | Marketing, CRM, ERP e Tecnologia',
+  title: 'CS22 — Marketing e Presença Digital',
   description:
-    'Marketing digital, CRM, ERP, sites e automações para organizar operações e impulsionar pequenas e médias empresas.',
+    'Unidade de Marketing e Presença Digital da CS22: planejamento editorial, criação de conteúdo, vídeos curtos, campanhas comerciais e gestão de tráfego pago para empresas.',
   locale: 'pt_BR',
 } as const;
 
@@ -18,7 +18,6 @@ export const CS22_CONTACT_CONFIG = {
   whatsappDisplay: env.VITE_CS22_WHATSAPP_DISPLAY || '(18) 99162-1455',
   instagramHandle: env.VITE_CS22_INSTAGRAM_HANDLE || '@cs22.tech',
   instagramUrl: env.VITE_CS22_INSTAGRAM_URL || 'https://www.instagram.com/cs22.tech/',
-  // Campos opcionais via variáveis de ambiente (não inventar dados fictícios)
   email: env.VITE_CS22_EMAIL || '',
   linkedinUrl: env.VITE_CS22_LINKEDIN_URL || '',
   cityState: env.VITE_CS22_CITY_STATE || '',

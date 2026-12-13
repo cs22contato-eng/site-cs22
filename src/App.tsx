@@ -1,19 +1,24 @@
 import { useEffect, useState } from 'react';
 import { DiagnosticFooterSection } from './components/DiagnosticFooterSection';
-import { HeroSection } from './components/HeroSection';
 import { MarketingPlansSection } from './components/MarketingPlansSection';
 import { Navbar } from './components/Navbar';
-import { ProblemEcosystemSection } from './components/ProblemEcosystemSection';
-import { ProcessAboutFaqSection } from './components/ProcessAboutFaqSection';
-import { SystemsManagementSection } from './components/SystemsManagementSection';
-import { TechnologyIntegrationSection } from './components/TechnologyIntegrationSection';
 import { CS22_BRAND, CS22_TRACKING_CONFIG } from './config/siteConfig';
 import { initializeConfiguredTrackers, trackCs22Event } from './utils/analytics';
 import { DiagnosticNeedValue, getNeedLabel } from './utils/cs22Logic';
 
+const PATH_SECTION_MAP: Record<string, string> = {
+  '/marketing': 'inicio',
+  '/marketing-e-presenca-digital': 'inicio',
+  '/servicos': 'marketing-servicos',
+  '/planos': 'marketing-planos',
+  '/como-funciona': 'como-funciona',
+  '/faq': 'marketing-faq',
+  '/contato': 'contato',
+};
+
 export default function App() {
   const [selectedNeed, setSelectedNeed] =
-    useState<DiagnosticNeedValue>('diagnostico-geral');
+    useState<DiagnosticNeedValue>('marketing-diagnostico-geral');
   const [selectionTimestamp, setSelectionTimestamp] = useState<number>(0);
 
   useEffect(() => {
@@ -49,10 +54,17 @@ export default function App() {
     }
 
     initializeConfiguredTrackers();
+
+    const targetId = PATH_SECTION_MAP[window.location.pathname.toLowerCase()];
+    if (targetId) {
+      window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
   }, []);
 
   const navigateToDiagnostic = (
-    need: DiagnosticNeedValue = 'diagnostico-geral',
+    need: DiagnosticNeedValue = 'marketing-diagnostico-geral',
     origin = 'cta',
   ) => {
     setSelectedNeed(need);
@@ -70,29 +82,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#25282B]">
+    <div className="min-h-screen bg-[#F5F6F7] text-[#292B2D]">
       <Navbar
         onRequestDiagnostic={(origin) =>
-          navigateToDiagnostic('diagnostico-geral', origin)
+          navigateToDiagnostic('marketing-diagnostico-geral', origin)
         }
       />
 
       <main>
-        <HeroSection
-          onStartDiagnostic={(origin) =>
-            navigateToDiagnostic('diagnostico-geral', origin)
-          }
-        />
-
-        <ProblemEcosystemSection />
-
         <MarketingPlansSection onSelectNeed={navigateToDiagnostic} />
-
-        <SystemsManagementSection onSelectNeed={navigateToDiagnostic} />
-
-        <TechnologyIntegrationSection onSelectNeed={navigateToDiagnostic} />
-
-        <ProcessAboutFaqSection />
 
         <DiagnosticFooterSection
           selectedNeed={selectedNeed}
